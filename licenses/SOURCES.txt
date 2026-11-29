@@ -1,0 +1,28 @@
+Editrivo — FFmpeg.wasm source inventory
+
+Core: @ffmpeg/core 0.12.10; wrapper: @ffmpeg/ffmpeg 0.12.15
+Upstream release commit: 71aa99d37c02a7b4c435275ca9ef50e612f6efa1 (v12.15)
+https://github.com/ffmpegwasm/ffmpeg.wasm/tree/71aa99d37c02a7b4c435275ca9ef50e612f6efa1
+
+The accompanying archive contains upstream build scripts, Dockerfile and binding source. The upstream production command is make prd (Docker Buildx, emsdk 3.1.40).
+
+The upstream Dockerfile identifies these dependency repositories and refs. License and copyright notices reside in their source trees. Branch refs are not immutable; exact historical revisions, recursively included dependencies and binary reproducibility are not yet independently verified. This inventory is not a certification of complete corresponding source.
+
+https://github.com/ffmpegwasm/x264/tree/4-cores
+https://github.com/ffmpegwasm/x265/tree/3.4
+https://github.com/ffmpegwasm/libvpx/tree/v1.13.1
+https://github.com/ffmpegwasm/lame/tree/master
+https://github.com/ffmpegwasm/Ogg/tree/v1.3.4
+https://github.com/ffmpegwasm/theora/tree/v1.1.1
+https://github.com/ffmpegwasm/opus/tree/v1.3.1
+https://github.com/ffmpegwasm/vorbis/tree/v1.3.3
+https://github.com/ffmpegwasm/zlib/tree/v1.2.11
+https://github.com/ffmpegwasm/libwebp/tree/v1.3.2
+https://github.com/ffmpegwasm/freetype2/tree/VER-2-10-4
+https://github.com/fribidi/fribidi/tree/v1.0.9
+https://github.com/harfbuzz/harfbuzz/tree/5.2.0
+https://github.com/libass/libass/tree/0.15.0
+https://github.com/FFmpeg/FFmpeg/tree/n5.1.4
+https://github.com/sekrit-twc/zimg/tree/release-3.0.5
+
+Emscripten toolchain: https://github.com/emscripten-core/emscripten/tree/3.1.40
