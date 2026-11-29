@@ -1,0 +1,35 @@
+name: Verify media engine source build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: python3 scripts/prepare-build.py /tmp/editrivo-engine-build
+      - uses: docker/setup-buildx-action@v3
+      - name: Build single-thread candidate core
+        working-directory: /tmp/editrivo-engine-build
+        run: make prd
+      - name: Record rebuilt hashes and compare
+        working-directory: /tmp/editrivo-engine-build
+        run: |
+          sha256sum packages/core/dist/esm/ffmpeg-core.js packages/core/dist/esm/ffmpeg-core.wasm | tee rebuilt-sha256.txt
+          echo 'Historical npm ESM JS: 67a48f11645f85439f3fde4f2119042c16b374b910206b7a7a24f342e28dcae3'
+          echo 'Historical npm ESM WASM: 9f57947a5bd530d8f00c5b3f2cb2a3492faa7e5d823315342d6a8656d0a6b7b7'
+      - name: Initialize rebuilt engine and verify configuration
+        run: node scripts/check-rebuilt.mjs /tmp/editrivo-engine-build/packages/core/dist/esm
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-core
+          path: |
+            /tmp/editrivo-engine-build/packages/core/dist/esm/
+            /tmp/editrivo-engine-build/rebuilt-sha256.txt
